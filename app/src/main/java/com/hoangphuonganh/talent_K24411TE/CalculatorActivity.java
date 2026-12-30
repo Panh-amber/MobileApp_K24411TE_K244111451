@@ -2,6 +2,8 @@ package com.hoangphuonganh.talent_K24411TE;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -20,6 +22,7 @@ import java.util.Locale;
 public class CalculatorActivity extends AppCompatActivity {
 
     private TextView txtFormula;
+    private TextView txtZero;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,9 +35,34 @@ public class CalculatorActivity extends AppCompatActivity {
             return insets;
         });
         addViews();
+        addEvents();
     }
-     private void addViews() {
+
+    private void addViews() {
         txtFormula=findViewById(R.id.txtFormula);
+        txtZero=findViewById(R.id.txtZero);
+    }
+
+    private void addEvents() {
+        // Mỗi khi phép tính thay đổi: trống thì hiện số 0 mờ, có số thì ẩn đi
+        txtFormula.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if(s.length()==0){
+                    txtZero.setVisibility(View.VISIBLE);
+                }else{
+                    txtZero.setVisibility(View.INVISIBLE);
+                }
+            }
+        });
     }
 
     public void inputData(View view) {

@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bố cục khi xoay ngang: màn hình số bên trái, phím bên phải -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:orientation="horizontal"
+    tools:context=".CalculatorActivity">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_margin="8dp"
+        android:layout_weight="2"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- Số 0 mờ, chỉ hiện khi chưa nhập gì -->
+            <TextView
+                android:id="@+id/txtZero"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="bottom|end"
+                android:padding="12dp"
+                android:text="0"
+                android:textColor="@color/app_text_muted"
+                android:textSize="48sp" />
+
+            <TextView
+                android:id="@+id/txtFormula"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="48sp"
+                android:autoSizeMinTextSize="18sp"
+                android:autoSizeStepGranularity="2sp"
+                android:autoSizeTextType="uniform"
+                android:freezesText="true"
+                android:gravity="bottom|end"
+                android:padding="12dp"
+                android:textColor="@color/app_text" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtMC"
+                style="@style/CalcMemory"
+                android:onClick="doMemory"
+                android:text="MC" />
+
+            <TextView
+                android:id="@+id/txtMR"
+                style="@style/CalcMemory"
+                android:onClick="doMemory"
+                android:text="MR" />
+
+            <TextView
+                android:id="@+id/txtMPlus"
+                style="@style/CalcMemory"
+                android:onClick="doMemory"
+                android:text="M+" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtMMinus"
+                style="@style/CalcMemory"
+                android:onClick="doMemory"
+                android:text="M-" />
+
+            <TextView
+                android:id="@+id/txtMS"
+                style="@style/CalcMemory"
+                android:onClick="doMemory"
+                android:text="MS" />
+
+            <TextView
+                android:id="@+id/txtM"
+                style="@style/CalcMemory"
+                android:onClick="doMemory"
+                android:text="M" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TableLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:layout_margin="4dp"
+        android:stretchColumns="*">
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <Button
+                android:id="@+id/percentButton"
+                style="@style/CalcKey.Function"
+                android:onClick="doFunction"
+                android:text="%" />
+
+            <Button
+                android:id="@+id/clearEntryButton"
+                style="@style/CalcKey.Function"
+                android:onClick="clearEntry"
+                android:text="CE" />
+
+            <Button
+                android:id="@+id/clearButton"
+                style="@style/CalcKey.Function"
+                android:onClick="ClearData"
+                android:text="C" />
+
+            <Button
+                android:id="@+id/deleteButton"
+                style="@style/CalcKey.Function"
+                android:onClick="backDel"
+                android:text="Del" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <Button
+                android:id="@+id/reciprocalButton"
+                style="@style/CalcKey.Function"
+                android:onClick="doFunction"
+                android:text="1/x" />
+
+            <Button
+                android:id="@+id/squareButton"
+                style="@style/CalcKey.Function"
+                android:onClick="doFunction"
+                android:text="x²" />
+
+            <Button
+                android:id="@+id/squareRootButton"
+                style="@style/CalcKey.Function"
+                android:onClick="doFunction"
+                android:text="√x" />
+
+            <Button
+                android:id="@+id/divideButton"
+                style="@style/CalcKey.Operator"
+                android:onClick="inputData"
+                android:text="/" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <Button
+                android:id="@+id/digit7Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="7" />
+
+            <Button
+                android:id="@+id/digit8Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="8" />
+
+            <Button
+                android:id="@+id/digit9Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="9" />
+
+            <Button
+                android:id="@+id/multiplyButton"
+                style="@style/CalcKey.Operator"
+                android:onClick="inputData"
+                android:text="X" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <Button
+                android:id="@+id/digit4Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="4" />
+
+            <Button
+                android:id="@+id/digit5Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="5" />
+
+            <Button
+                android:id="@+id/digit6Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="6" />
+
+            <Button
+                android:id="@+id/subtractButton"
+                style="@style/CalcKey.Operator"
+                android:onClick="inputData"
+                android:text="-" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <Button
+                android:id="@+id/digit1Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="1" />
+
+            <Button
+                android:id="@+id/digit2Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="2" />
+
+            <Button
+                android:id="@+id/digit3Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="3" />
+
+            <Button
+                android:id="@+id/addButton"
+                style="@style/CalcKey.Operator"
+                android:onClick="inputData"
+                android:text="+" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <Button
+                android:id="@+id/toggleSignButton"
+                style="@style/CalcKey.Function"
+                android:onClick="doFunction"
+                android:text="+/-" />
+
+            <Button
+                android:id="@+id/digit0Button"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="0" />
+
+            <Button
+                android:id="@+id/decimalButton"
+                style="@style/CalcKey"
+                android:onClick="inputData"
+                android:text="." />
+
+            <Button
+                android:id="@+id/equalsButton"
+                style="@style/CalcKey.Equal"
+                android:onClick="doEqual"
+                android:text="=" />
+        </TableRow>
+    </TableLayout>
+</LinearLayout>

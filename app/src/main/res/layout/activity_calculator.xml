@@ -14,21 +14,34 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <TextView
-            android:id="@+id/txtFormula"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="136dp"
-            android:autoSizeMaxTextSize="48sp"
-            android:autoSizeMinTextSize="18sp"
-            android:autoSizeStepGranularity="2sp"
-            android:autoSizeTextType="uniform"
-            android:freezesText="true"
-            android:gravity="bottom|end"
-            android:hint="0"
-            android:padding="12dp"
-            android:textColor="@color/app_text"
-            android:textColorHint="@color/app_text_muted"
-            tools:text="5+8=13" />
+            android:layout_height="136dp">
+
+            <!-- Số 0 mờ, chỉ hiện khi chưa nhập gì -->
+            <TextView
+                android:id="@+id/txtZero"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="bottom|end"
+                android:padding="12dp"
+                android:text="0"
+                android:textColor="@color/app_text_muted"
+                android:textSize="48sp" />
+
+            <TextView
+                android:id="@+id/txtFormula"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="48sp"
+                android:autoSizeMinTextSize="18sp"
+                android:autoSizeStepGranularity="2sp"
+                android:autoSizeTextType="uniform"
+                android:freezesText="true"
+                android:gravity="bottom|end"
+                android:padding="12dp"
+                android:textColor="@color/app_text" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
