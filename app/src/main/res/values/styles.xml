@@ -1,33 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Phím số: chỉ có chữ, không có nền -->
+    <!-- Phím số: nền trắng, bo góc mềm -->
     <style name="CalcKey" parent="Widget.Material3.Button.TextButton">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_margin">4dp</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:minHeight">52dp</item>
+        <item name="android:minHeight">48dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:paddingLeft">0dp</item>
         <item name="android:paddingRight">0dp</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:fontFamily">@font/quicksand_medium</item>
         <item name="android:textSize">28sp</item>
         <item name="android:textColor">@color/app_text</item>
-        <item name="cornerRadius">36dp</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="backgroundTint">@color/app_surface</item>
     </style>
 
-    <!-- Phím chức năng: chữ nhỏ và nhạt hơn -->
+    <!-- Phím chức năng: chữ nhỏ, không có nền -->
     <style name="CalcKey.Function">
         <item name="android:textSize">18sp</item>
         <item name="android:textColor">@color/app_text_muted</item>
+        <item name="backgroundTint">@android:color/transparent</item>
     </style>
 
-    <!-- Phím =: hình tròn, điểm nhấn duy nhất -->
+    <!-- Phím phép tính: + - X / -->
+    <style name="CalcKey.Operator">
+        <item name="android:textColor">@color/app_button_text</item>
+        <item name="backgroundTint">@color/app_button</item>
+    </style>
+
+    <!-- Phím = -->
     <style name="CalcKey.Equal">
-        <item name="android:layout_width">@dimen/key_equal_size</item>
-        <item name="android:layout_height">@dimen/key_equal_size</item>
-        <item name="android:layout_gravity">center</item>
-        <item name="android:minHeight">0dp</item>
         <item name="android:textColor">@color/app_on_accent</item>
         <item name="backgroundTint">@color/app_accent</item>
     </style>
@@ -38,7 +43,7 @@
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
         <item name="android:gravity">center</item>
-        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:fontFamily">@font/quicksand_medium</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/app_text_muted</item>
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>

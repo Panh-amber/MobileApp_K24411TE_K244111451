@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -20,7 +21,7 @@
             android:id="@+id/txtTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/be_vietnam_pro_semibold"
+            android:fontFamily="@font/quicksand_bold"
             android:text="@string/str_amount_tax"
             android:textColor="@color/app_text"
             android:textSize="22sp" />
@@ -31,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:labelFor="@id/edtSalary"
-            android:fontFamily="@font/be_vietnam_pro_regular"
+            android:fontFamily="@font/quicksand_medium"
             android:text="@string/str_salary"
             android:textColor="@color/app_text_muted"
             android:textSize="14sp" />
@@ -40,19 +41,16 @@
             android:id="@+id/edtSalary"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:background="@null"
-            android:fontFamily="@font/be_vietnam_pro_regular"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/input_background"
+            android:paddingHorizontal="18dp"
+            android:fontFamily="@font/quicksand_medium"
             android:hint="@string/str_salary_hint"
             android:importantForAutofill="no"
             android:inputType="number"
             android:textColor="@color/app_text"
             android:textColorHint="@color/app_text_muted"
-            android:textSize="24sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/app_line" />
+            android:textSize="22sp" />
 
         <TextView
             android:id="@+id/txtDependentsLabel"
@@ -60,7 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:labelFor="@id/edtDependents"
-            android:fontFamily="@font/be_vietnam_pro_regular"
+            android:fontFamily="@font/quicksand_medium"
             android:text="@string/str_dependents"
             android:textColor="@color/app_text_muted"
             android:textSize="14sp" />
@@ -69,19 +67,16 @@
             android:id="@+id/edtDependents"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:background="@null"
-            android:fontFamily="@font/be_vietnam_pro_regular"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/input_background"
+            android:paddingHorizontal="18dp"
+            android:fontFamily="@font/quicksand_medium"
             android:text="0"
             android:importantForAutofill="no"
             android:inputType="number"
             android:textColor="@color/app_text"
             android:textColorHint="@color/app_text_muted"
-            android:textSize="24sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/app_line" />
+            android:textSize="22sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -96,12 +91,13 @@
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:backgroundTint="@color/app_button"
-                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:fontFamily="@font/quicksand_bold"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                app:cornerRadius="24dp"
                 android:onClick="doTaxSimple"
                 android:text="@string/str_tax_simple"
-                android:textColor="@color/app_text"
+                android:textColor="@color/app_button_text"
                 android:textSize="15sp" />
 
             <Button
@@ -111,9 +107,10 @@
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:backgroundTint="@color/app_accent"
-                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:fontFamily="@font/quicksand_bold"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                app:cornerRadius="24dp"
                 android:onClick="doTaxFull"
                 android:text="@string/str_tax_full_topping"
                 android:textColor="@color/app_on_accent"
@@ -125,7 +122,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="44dp"
-            android:fontFamily="@font/be_vietnam_pro_regular"
+            android:fontFamily="@font/quicksand_medium"
             android:text="@string/str_salary_net"
             android:textColor="@color/app_text_muted"
             android:textSize="14sp" />
@@ -134,7 +131,7 @@
             android:id="@+id/txtNetsalary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/be_vietnam_pro_light"
+            android:fontFamily="@font/quicksand_bold"
             android:freezesText="true"
             android:letterSpacing="-0.03"
             android:text="@string/str_not_calculated"
@@ -152,7 +149,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/be_vietnam_pro_regular"
+                android:fontFamily="@font/quicksand_medium"
                 android:text="@string/str_tax_amount"
                 android:textColor="@color/app_text_muted"
                 android:textSize="16sp" />
@@ -162,7 +159,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:fontFamily="@font/be_vietnam_pro_regular"
+                android:fontFamily="@font/quicksand_medium"
                 android:freezesText="true"
                 android:text="@string/str_not_calculated"
                 android:textColor="@color/app_text"
@@ -180,7 +177,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/be_vietnam_pro_regular"
+                android:fontFamily="@font/quicksand_medium"
                 android:text="@string/str_insurance"
                 android:textColor="@color/app_text_muted"
                 android:textSize="16sp" />
@@ -190,7 +187,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:fontFamily="@font/be_vietnam_pro_regular"
+                android:fontFamily="@font/quicksand_medium"
                 android:freezesText="true"
                 android:text="@string/str_not_calculated"
                 android:textColor="@color/app_text"
@@ -210,7 +207,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="24dp"
-            android:fontFamily="@font/be_vietnam_pro_medium"
+            android:fontFamily="@font/quicksand_bold"
             android:text="@string/str_close"
             android:textColor="@color/app_text"
             android:textSize="15sp" />

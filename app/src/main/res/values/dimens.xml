@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Đường kính phím = -->
-    <dimen name="key_equal_size">56dp</dimen>
-</resources>

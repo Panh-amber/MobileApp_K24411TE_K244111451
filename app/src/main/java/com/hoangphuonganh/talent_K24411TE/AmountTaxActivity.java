@@ -1,17 +1,19 @@
 package com.hoangphuonganh.talent_K24411TE;
 
-import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -56,7 +58,7 @@ public class AmountTaxActivity extends AppCompatActivity {
     }
 
     private void processCloseActivity() {
-        AlertDialog.Builder builder=new AlertDialog.Builder(this);
+        AlertDialog.Builder builder=new MaterialAlertDialogBuilder(this);
         builder.setTitle(R.string.str_close_title);
         builder.setMessage(getResources().getText(R.string.str_ask_for_close));
         builder.setPositiveButton(R.string.str_say_yes, new DialogInterface.OnClickListener() {
@@ -71,7 +73,7 @@ public class AmountTaxActivity extends AppCompatActivity {
                 dialog.cancel();
             }
         });
-        builder.setIcon(android.R.drawable.ic_dialog_alert);
+        builder.setIcon(R.drawable.ic_warning);
         AlertDialog dialog=builder.create();
         dialog.setCanceledOnTouchOutside(false);
         dialog.show();
