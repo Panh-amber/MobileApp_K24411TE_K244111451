@@ -12,4 +12,19 @@
     <string name="str_ask_for_close">Voulez-vous vraiment fermer ?</string>
     <string name="str_say_yes">OUI</string>
     <string name="str_say_no">NON</string>
+    <string name="str_memory">Mémoire : %1$s</string>
+    <string name="str_close_title">Fermer cet écran ?</string>
+    <string name="str_insurance">Assurances (BHXH, BHYT, BHTN)</string>
+    <string name="str_not_calculated">Non calculé</string>
+    <string name="str_money">%1$s VND</string>
+    <string name="str_salary_hint">ex. 50000000</string>
+    <string name="str_salary_empty">Saisissez votre salaire</string>
+    <string name="str_salary_invalid">Salaire non valide</string>
+    <string name="str_dependents_invalid">Nombre de personnes à charge non valide</string>
+    <string name="str_amount_tax">Calcul de l\'impôt</string>
+    <string name="str_salary">SALAIRE</string>
+    <string name="str_salary_net">SALAIRE NET</string>
+    <string name="str_tax_simple">Impôt simple</string>
+    <string name="str_tax_full_topping">Impôt complet</string>
+    <string name="str_tax_amount">Montant de l\'impôt</string>
 </resources>

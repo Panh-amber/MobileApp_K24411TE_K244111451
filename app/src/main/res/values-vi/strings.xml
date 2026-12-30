@@ -12,4 +12,19 @@
     <string name="str_nothing_to_delete">Không còn gì để xóa</string>
     <string name="str_divide_by_zero">Không thể chia cho 0</string>
     <string name="str_invalid_formula">Phép tính chưa đúng</string>
+    <string name="str_memory">Bộ nhớ: %1$s</string>
+    <string name="str_close_title">Đóng màn hình này?</string>
+    <string name="str_insurance">Bảo hiểm (BHXH, BHYT, BHTN)</string>
+    <string name="str_not_calculated">Chưa tính</string>
+    <string name="str_money">%1$s VNĐ</string>
+    <string name="str_salary_hint">Ví dụ: 50000000</string>
+    <string name="str_salary_empty">Vui lòng nhập mức lương</string>
+    <string name="str_salary_invalid">Giá trị lương không hợp lệ</string>
+    <string name="str_dependents_invalid">Số người phụ thuộc không hợp lệ</string>
+    <string name="str_amount_tax">Tính thuế thu nhập</string>
+    <string name="str_salary">LƯƠNG</string>
+    <string name="str_salary_net">LƯƠNG THỰC NHẬN</string>
+    <string name="str_tax_simple">Thuế đơn giản</string>
+    <string name="str_tax_full_topping">Thuế đầy đủ</string>
+    <string name="str_tax_amount">Tiền thuế</string>
 </resources>

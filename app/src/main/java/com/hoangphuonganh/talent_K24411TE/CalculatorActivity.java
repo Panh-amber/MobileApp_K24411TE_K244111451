@@ -1,5 +1,6 @@
 package com.hoangphuonganh.talent_K24411TE;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -77,6 +78,120 @@ public class CalculatorActivity extends AppCompatActivity {
         txtFormula.setText(builder.toString());
     }
 
+    // Nút CE: chỉ xóa số đang nhập, giữ lại phần phía trước
+    public void clearEntry(View view) {
+        if(txtFormula.getText().toString().contains("=")){
+            txtFormula.setText("");
+            return;
+        }
+        StringBuilder builder=getCurrentFormula();
+        int start=getLastNumberIndex(builder);
+        if(start==builder.length()){
+            Toast.makeText(CalculatorActivity.this,R.string.str_nothing_to_delete,Toast.LENGTH_SHORT).show();
+            return;
+        }
+        builder.delete(start,builder.length());
+        txtFormula.setText(builder.toString());
+    }
+
+    // Các nút %, 1/X, X^2, SQRT, +/-: tính trên số cuối cùng đang hiện
+    public void doFunction(View view) {
+        try{
+            StringBuilder builder=getCurrentFormula();
+            int start=getLastNumberIndex(builder);
+            double value=Double.parseDouble(builder.substring(start));
+            double result=value;
+            if(view.getId()==R.id.percentButton){
+                result=value/100;
+            }else if(view.getId()==R.id.reciprocalButton){
+                if(value==0){
+                    throw new ArithmeticException("Divide by zero");
+                }
+                result=1/value;
+            }else if(view.getId()==R.id.squareButton){
+                result=value*value;
+            }else if(view.getId()==R.id.squareRootButton){
+                if(value<0){
+                    throw new NumberFormatException("Negative number");
+                }
+                result=Math.sqrt(value);
+            }else if(view.getId()==R.id.toggleSignButton){
+                result=-value;
+            }
+            builder.replace(start,builder.length(),formatNumber(result));
+            txtFormula.setText(builder.toString());
+        }catch (ArithmeticException ex){
+            Toast.makeText(CalculatorActivity.this,R.string.str_divide_by_zero,Toast.LENGTH_SHORT).show();
+        }catch (NumberFormatException ex){
+            Toast.makeText(CalculatorActivity.this,R.string.str_invalid_formula,Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // Các nút bộ nhớ: MC xóa, MR lấy ra, M+ cộng, M- trừ, MS lưu, M xem
+    public void doMemory(View view) {
+        try{
+            StringBuilder builder=getCurrentFormula();
+            int start=getLastNumberIndex(builder);
+            double memory=getMemory();
+            if(view.getId()==R.id.txtMR){ // MR
+                builder.replace(start,builder.length(),formatNumber(memory));
+                txtFormula.setText(builder.toString());
+                return;
+            }
+            if(view.getId()==R.id.txtMC){ // MC
+                memory=0;
+            }else if(view.getId()==R.id.txtMPlus){ // M+
+                memory=memory+Double.parseDouble(builder.substring(start));
+            }else if(view.getId()==R.id.txtMMinus){ // M-
+                memory=memory-Double.parseDouble(builder.substring(start));
+            }else if(view.getId()==R.id.txtMS){ // MS
+                memory=Double.parseDouble(builder.substring(start));
+            }
+            saveMemory(memory);
+            Toast.makeText(CalculatorActivity.this,getString(R.string.str_memory,formatNumber(memory)),Toast.LENGTH_SHORT).show();
+        }catch (NumberFormatException ex){
+            Toast.makeText(CalculatorActivity.this,R.string.str_invalid_formula,Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // Lưu bộ nhớ bằng SharedPreferences để xoay màn hình không bị mất
+    private void saveMemory(double memory) {
+        SharedPreferences preferences=getSharedPreferences("calculator",MODE_PRIVATE);
+        SharedPreferences.Editor editor=preferences.edit();
+        editor.putString("memory",String.valueOf(memory));
+        editor.apply();
+    }
+
+    private double getMemory() {
+        SharedPreferences preferences=getSharedPreferences("calculator",MODE_PRIVATE);
+        return Double.parseDouble(preferences.getString("memory","0"));
+    }
+
+    // Lấy phép tính đang hiện; nếu đã bấm = thì chỉ lấy kết quả
+    private StringBuilder getCurrentFormula() {
+        StringBuilder builder=new StringBuilder();
+        builder.append(txtFormula.getText());
+        int equalIndex=builder.indexOf("=");
+        if(equalIndex>=0){
+            builder.delete(0,equalIndex+1);
+        }
+        return builder;
+    }
+
+    // Vị trí bắt đầu của số cuối cùng, ví dụ 12+34 trả về 3
+    private int getLastNumberIndex(StringBuilder builder) {
+        int index=builder.length();
+        while(index>0 && (Character.isDigit(builder.charAt(index-1)) || builder.charAt(index-1)=='.')){
+            index--;
+        }
+        // Dấu trừ ở đầu hoặc đứng sau một phép tính là dấu âm của số
+        if(index<builder.length() && index>0 && builder.charAt(index-1)=='-'
+                && (index==1 || !Character.isDigit(builder.charAt(index-2)) && builder.charAt(index-2)!='.')){
+            index--;
+        }
+        return index;
+    }
+
     public void doEqual(View view) {
         String formula=txtFormula.getText().toString();
         if(formula.contains("=")){
@@ -137,10 +252,23 @@ public class CalculatorActivity extends AppCompatActivity {
         return sum+term;
     }
 
-    // Tối đa 6 chữ số thập phân, bỏ số 0 thừa: 13.0 thành 13
+    // Kết quả sau dấu =: tối đa 6 chữ số thập phân, bỏ số 0 thừa: 13.0 thành 13
     private String formatResult(double result) {
-        DecimalFormat format=new DecimalFormat("0.######",new DecimalFormatSymbols(Locale.US));
-        String text=format.format(result);
+        return formatDecimal(result,"0.######");
+    }
+
+    // Số còn dùng để tính tiếp: giữ 10 chữ số thập phân cho đỡ sai số
+    private String formatNumber(double number) {
+        return formatDecimal(number,"0.##########");
+    }
+
+    private String formatDecimal(double number, String pattern) {
+        // Số quá lớn, không hiển thị được
+        if(Double.isInfinite(number) || Double.isNaN(number)){
+            throw new NumberFormatException("Number is too large");
+        }
+        DecimalFormat format=new DecimalFormat(pattern,new DecimalFormatSymbols(Locale.US));
+        String text=format.format(number);
         return text.equals("-0") ? "0" : text;
     }
 }

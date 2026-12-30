@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Màu khi máy bật chế độ tối -->
+    <color name="app_background">#10141F</color>
+    <color name="app_surface">#1C2334</color>
+    <color name="app_outline">#46506A</color>
+    <color name="app_text">#EEF1FA</color>
+    <color name="app_text_muted">#AEB7CB</color>
+    <color name="app_accent">#AEBBFF</color>
+    <color name="app_on_accent">#16206B</color>
+    <color name="key_operator">#2C3768</color>
+    <color name="key_operator_text">#D3DAFF</color>
+    <color name="key_function">#282F42</color>
+</resources>
