@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="str_calculator_application">Máy tính bỏ túi</string>
-    <string name="str_dependents">NGƯỜI PHỤ THUỘC</string>
+    <string name="str_dependents">Người phụ thuộc</string>
     <string name="str_close">Đóng</string>
     <string name="str_ask_for_close">Bạn có chắc muốn đóng không?</string>
     <string name="str_say_yes">Ừ thoát</string>
@@ -15,15 +15,14 @@
     <string name="str_memory">Bộ nhớ: %1$s</string>
     <string name="str_close_title">Đóng màn hình này?</string>
     <string name="str_insurance">Bảo hiểm (BHXH, BHYT, BHTN)</string>
-    <string name="str_not_calculated">Chưa tính</string>
     <string name="str_money">%1$s VNĐ</string>
     <string name="str_salary_hint">Ví dụ: 50000000</string>
     <string name="str_salary_empty">Vui lòng nhập mức lương</string>
     <string name="str_salary_invalid">Giá trị lương không hợp lệ</string>
     <string name="str_dependents_invalid">Số người phụ thuộc không hợp lệ</string>
     <string name="str_amount_tax">Tính thuế thu nhập</string>
-    <string name="str_salary">LƯƠNG</string>
-    <string name="str_salary_net">LƯƠNG THỰC NHẬN</string>
+    <string name="str_salary">Lương tháng</string>
+    <string name="str_salary_net">Lương thực nhận</string>
     <string name="str_tax_simple">Thuế đơn giản</string>
     <string name="str_tax_full_topping">Thuế đầy đủ</string>
     <string name="str_tax_amount">Tiền thuế</string>

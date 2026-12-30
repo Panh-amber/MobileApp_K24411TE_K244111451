@@ -2,12 +2,12 @@
     <string name="app_name" translatable="false">BMI</string>
     <string name="str_calculator_application">Calculator Application</string>
     <string name="str_amount_tax">Amount tax Application</string>
-    <string name="str_salary">SALARY</string>
-    <string name="str_salary_net">NET SALARY</string>
-    <string name="str_tax_simple">Tax Simple</string>
-    <string name="str_tax_full_topping">Tax Full</string>
-    <string name="str_tax_amount">Tax Amount</string>
-    <string name="str_dependents">DEPENDENTS</string>
+    <string name="str_salary">Monthly salary</string>
+    <string name="str_salary_net">Net salary</string>
+    <string name="str_tax_simple">Simple tax</string>
+    <string name="str_tax_full_topping">Full tax</string>
+    <string name="str_tax_amount">Tax amount</string>
+    <string name="str_dependents">Dependents</string>
     <string name="str_close">Close</string>
     <string name="str_ask_for_close">Are you sure you want to close</string>
     <string name="str_say_yes">YES</string>
@@ -23,7 +23,7 @@
     <string name="str_memory">Memory: %1$s</string>
     <string name="str_close_title">Close this screen?</string>
     <string name="str_insurance">Insurance (BHXH, BHYT, BHTN)</string>
-    <string name="str_not_calculated">Not calculated</string>
+    <string name="str_not_calculated" translatable="false">–</string>
     <string name="str_money">%1$s VND</string>
     <string name="str_salary_hint">e.g. 50000000</string>
     <string name="str_salary_empty">Enter your salary</string>

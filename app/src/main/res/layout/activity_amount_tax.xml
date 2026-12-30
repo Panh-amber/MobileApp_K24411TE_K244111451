@@ -12,166 +12,196 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingHorizontal="24dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="16dp">
 
         <TextView
             android:id="@+id/txtTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/be_vietnam_pro_semibold"
             android:text="@string/str_amount_tax"
             android:textColor="@color/app_text"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textSize="22sp" />
 
         <TextView
             android:id="@+id/txtSalaryLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="32dp"
             android:labelFor="@id/edtSalary"
+            android:fontFamily="@font/be_vietnam_pro_regular"
             android:text="@string/str_salary"
             android:textColor="@color/app_text_muted"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:textSize="14sp" />
 
         <EditText
             android:id="@+id/edtSalary"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/input_background"
+            android:layout_height="52dp"
+            android:background="@null"
+            android:fontFamily="@font/be_vietnam_pro_regular"
+            android:hint="@string/str_salary_hint"
             android:importantForAutofill="no"
             android:inputType="number"
-            android:paddingHorizontal="16dp"
-            android:hint="@string/str_salary_hint"
             android:textColor="@color/app_text"
             android:textColorHint="@color/app_text_muted"
-            android:textSize="20sp" />
+            android:textSize="24sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/app_line" />
 
         <TextView
             android:id="@+id/txtDependentsLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="24dp"
             android:labelFor="@id/edtDependents"
+            android:fontFamily="@font/be_vietnam_pro_regular"
             android:text="@string/str_dependents"
             android:textColor="@color/app_text_muted"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:textSize="14sp" />
 
         <EditText
             android:id="@+id/edtDependents"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/input_background"
+            android:layout_height="52dp"
+            android:background="@null"
+            android:fontFamily="@font/be_vietnam_pro_regular"
+            android:text="0"
             android:importantForAutofill="no"
             android:inputType="number"
-            android:paddingHorizontal="16dp"
-            android:text="0"
             android:textColor="@color/app_text"
             android:textColorHint="@color/app_text_muted"
-            android:textSize="20sp" />
+            android:textSize="24sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/app_line" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btntaxsimple"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="52dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/key_operator"
+                android:backgroundTint="@color/app_button"
+                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:onClick="doTaxSimple"
                 android:text="@string/str_tax_simple"
-                android:textColor="@color/key_operator_text"
-                android:textSize="16sp" />
+                android:textColor="@color/app_text"
+                android:textSize="15sp" />
 
             <Button
                 android:id="@+id/btntaxfull"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="52dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:backgroundTint="@color/app_accent"
+                android:fontFamily="@font/be_vietnam_pro_medium"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:onClick="doTaxFull"
                 android:text="@string/str_tax_full_topping"
                 android:textColor="@color/app_on_accent"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtNetSalaryLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="44dp"
+            android:fontFamily="@font/be_vietnam_pro_regular"
+            android:text="@string/str_salary_net"
+            android:textColor="@color/app_text_muted"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/txtNetsalary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/be_vietnam_pro_light"
+            android:freezesText="true"
+            android:letterSpacing="-0.03"
+            android:text="@string/str_not_calculated"
+            android:textColor="@color/app_text"
+            android:textSize="36sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtTaxAmountLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/be_vietnam_pro_regular"
+                android:text="@string/str_tax_amount"
+                android:textColor="@color/app_text_muted"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txttaxamount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/be_vietnam_pro_regular"
+                android:freezesText="true"
+                android:text="@string/str_not_calculated"
+                android:textColor="@color/app_text"
                 android:textSize="16sp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/result_background"
-            android:orientation="vertical"
-            android:padding="20dp">
-
-            <TextView
-                android:id="@+id/txtNetSalaryLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="0dp"
-                android:text="@string/str_salary_net"
-                android:textColor="@color/key_operator_text"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/txtNetsalary"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:freezesText="true"
-                android:text="@string/str_not_calculated"
-                android:textColor="@color/app_text"
-                android:textSize="30sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/txtTaxAmountLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/str_tax_amount"
-                android:textColor="@color/key_operator_text"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/txttaxamount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:freezesText="true"
-                android:text="@string/str_not_calculated"
-                android:textColor="@color/app_text"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/txtInsuranceLabel"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/be_vietnam_pro_regular"
                 android:text="@string/str_insurance"
-                android:textColor="@color/key_operator_text"
-                android:textSize="15sp" />
+                android:textColor="@color/app_text_muted"
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/txtInsurance"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/be_vietnam_pro_regular"
                 android:freezesText="true"
                 android:text="@string/str_not_calculated"
                 android:textColor="@color/app_text"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="16sp" />
         </LinearLayout>
+
+        <!-- Khoảng trống co giãn để đẩy nút Đóng xuống cuối màn hình -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <Button
             android:id="@+id/btnClose"
@@ -179,8 +209,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="24dp"
+            android:fontFamily="@font/be_vietnam_pro_medium"
             android:text="@string/str_close"
-            android:textSize="16sp" />
+            android:textColor="@color/app_text"
+            android:textSize="15sp" />
     </LinearLayout>
 </ScrollView>
