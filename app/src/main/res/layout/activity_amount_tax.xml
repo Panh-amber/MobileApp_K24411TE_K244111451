@@ -1,102 +1,186 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:background="@color/app_background"
+    android:fillViewport="true"
     tools:context=".AmountTaxActivity">
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/str_salary"
-        android:textSize="24sp" />
-
-    <EditText
-        android:id="@+id/edtSalary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ems="10"
-        android:inputType="number"
-        android:text="80" />
-
-    <TextView
-        android:id="@+id/txtDependentsLabel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/str_dependents"
-        android:textSize="24sp" />
-
-    <EditText
-        android:id="@+id/edtDependents"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ems="10"
-        android:inputType="number"
-        android:text="0" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/str_amount_tax"
+            android:textColor="@color/app_text"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtSalaryLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:labelFor="@id/edtSalary"
+            android:text="@string/str_salary"
+            android:textColor="@color/app_text_muted"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtSalary"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/input_background"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:paddingHorizontal="16dp"
+            android:hint="@string/str_salary_hint"
+            android:textColor="@color/app_text"
+            android:textColorHint="@color/app_text_muted"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/txtDependentsLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@id/edtDependents"
+            android:text="@string/str_dependents"
+            android:textColor="@color/app_text_muted"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtDependents"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/input_background"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:paddingHorizontal="16dp"
+            android:text="0"
+            android:textColor="@color/app_text"
+            android:textColorHint="@color/app_text_muted"
+            android:textSize="20sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btntaxsimple"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/key_operator"
+                android:onClick="doTaxSimple"
+                android:text="@string/str_tax_simple"
+                android:textColor="@color/key_operator_text"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btntaxfull"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/app_accent"
+                android:onClick="doTaxFull"
+                android:text="@string/str_tax_full_topping"
+                android:textColor="@color/app_on_accent"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/result_background"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/txtNetSalaryLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:text="@string/str_salary_net"
+                android:textColor="@color/key_operator_text"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/txtNetsalary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:freezesText="true"
+                android:text="@string/str_not_calculated"
+                android:textColor="@color/app_text"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtTaxAmountLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/str_tax_amount"
+                android:textColor="@color/key_operator_text"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/txttaxamount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:freezesText="true"
+                android:text="@string/str_not_calculated"
+                android:textColor="@color/app_text"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtInsuranceLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/str_insurance"
+                android:textColor="@color/key_operator_text"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/txtInsurance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:freezesText="true"
+                android:text="@string/str_not_calculated"
+                android:textColor="@color/app_text"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <Button
-            android:onClick="doTaxSimple"
-            android:id="@+id/btntaxsimple"
+            android:id="@+id/btnClose"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/str_tax_simple" />
-
-        <Button
-            android:onClick="doTaxFull"
-            android:id="@+id/btntaxfull"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/str_tax_full_topping" />
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="@string/str_close"
+            android:textSize="16sp" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/textView11"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/str_salary_net"
-        android:textSize="24sp" />
-
-    <TextView
-        android:id="@+id/txtNetsalary"
-        android:freezesText="true"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="NOT CALCULATED"
-        android:textColor="@color/my_white"
-        android:background="@color/my_pink"
-        android:textSize="24sp" />
-
-    <TextView
-        android:id="@+id/textView13"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/str_tax_amount"
-        android:textSize="24sp"/>
-    <TextView
-        android:id="@+id/txttaxamount"
-        android:freezesText="true"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="NOT CALCULATED"
-        android:textColor="@color/my_white"
-        android:background="@color/my_pink"
-        android:textSize="24sp" />
-
-    <Button
-        android:id="@+id/btnClose"
-        android:layout_width="88dp"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="@string/str_close" />
-</LinearLayout>
+</ScrollView>

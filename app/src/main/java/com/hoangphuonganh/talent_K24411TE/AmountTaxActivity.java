@@ -27,6 +27,8 @@ public class AmountTaxActivity extends AppCompatActivity {
 
     TextView txtAmountTax;
 
+    TextView txtInsurance;
+
     Button btnClose;
 
     @Override
@@ -55,6 +57,7 @@ public class AmountTaxActivity extends AppCompatActivity {
 
     private void processCloseActivity() {
         AlertDialog.Builder builder=new AlertDialog.Builder(this);
+        builder.setTitle(R.string.str_close_title);
         builder.setMessage(getResources().getText(R.string.str_ask_for_close));
         builder.setPositiveButton(R.string.str_say_yes, new DialogInterface.OnClickListener() {
             @Override
@@ -79,18 +82,19 @@ public class AmountTaxActivity extends AppCompatActivity {
         edtDependents=findViewById(R.id.edtDependents);
         txtNetSalary=findViewById(R.id.txtNetsalary);
         txtAmountTax=findViewById(R.id.txttaxamount);
+        txtInsurance=findViewById(R.id.txtInsurance);
         btnClose=findViewById(R.id.btnClose);
     }
 
     public void doTaxSimple(View view) {
-        Integer salary = parseNonNegativeInt(edtSalary, "Vui lòng nhập mức lương", "Giá trị lương không hợp lệ", false);
+        Integer salary = parseNonNegativeInt(edtSalary, getString(R.string.str_salary_empty), getString(R.string.str_salary_invalid), false);
         if (salary == null) {
             return;
         }
 
         int amountTax = getAmountTaxSimple(salary);
         int netSalary = salary - amountTax;
-        displayTaxResult(amountTax, netSalary);
+        displayTaxResult(amountTax, netSalary, 0); // cách đơn giản không trừ bảo hiểm
     }
 
     int getAmountTaxSimple(int salary) {
@@ -116,8 +120,8 @@ public class AmountTaxActivity extends AppCompatActivity {
     }
 
     public void doTaxFull(View view) {
-        Integer salary = parseNonNegativeInt(edtSalary, "Vui lòng nhập mức lương", "Giá trị lương không hợp lệ", false);
-        Integer dependents = parseNonNegativeInt(edtDependents, null, "Số người phụ thuộc không hợp lệ", true);
+        Integer salary = parseNonNegativeInt(edtSalary, getString(R.string.str_salary_empty), getString(R.string.str_salary_invalid), false);
+        Integer dependents = parseNonNegativeInt(edtDependents, null, getString(R.string.str_dependents_invalid), true);
         if (salary == null || dependents == null) {
             return;
         }
@@ -125,7 +129,7 @@ public class AmountTaxActivity extends AppCompatActivity {
         int insurance = getMandatoryInsurance(salary);
         int amountTax = getAmountTaxFull(salary, dependents, insurance);
         int netSalary = Math.max(0, salary - insurance - amountTax);
-        displayTaxResult(amountTax, netSalary);
+        displayTaxResult(amountTax, netSalary, insurance);
     }
 
     int getMandatoryInsurance(int salary) {
@@ -174,9 +178,10 @@ public class AmountTaxActivity extends AppCompatActivity {
         }
     }
 
-    private void displayTaxResult(int amountTax, int netSalary) {
+    private void displayTaxResult(int amountTax, int netSalary, int insurance) {
         NumberFormat formatter = NumberFormat.getIntegerInstance(Locale.US);
-        txtAmountTax.setText(formatter.format(amountTax));
-        txtNetSalary.setText(formatter.format(netSalary));
+        txtAmountTax.setText(getString(R.string.str_money,formatter.format(amountTax)));
+        txtNetSalary.setText(getString(R.string.str_money,formatter.format(netSalary)));
+        txtInsurance.setText(getString(R.string.str_money,formatter.format(insurance)));
     }
 }
