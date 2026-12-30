@@ -14,34 +14,45 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <FrameLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="136dp">
-
-            <!-- Số 0 mờ, chỉ hiện khi chưa nhập gì -->
-            <TextView
-                android:id="@+id/txtZero"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="bottom|end"
-                android:padding="12dp"
-                android:text="0"
-                android:textColor="@color/app_text_muted"
-                android:textSize="48sp" />
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:gravity="bottom"
+            android:minHeight="140dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="8dp">
 
             <TextView
                 android:id="@+id/txtFormula"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoSizeMaxTextSize="48sp"
-                android:autoSizeMinTextSize="18sp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/be_vietnam_pro_regular"
+                android:ellipsize="start"
+                android:freezesText="true"
+                android:gravity="end"
+                android:singleLine="true"
+                android:textColor="@color/app_text_muted"
+                android:textSize="20sp" />
+
+            <!-- Số lớn: số đang nhập hoặc kết quả -->
+            <TextView
+                android:id="@+id/txtResult"
+                android:layout_width="match_parent"
+                android:layout_height="76dp"
+                android:autoSizeMaxTextSize="56sp"
+                android:autoSizeMinTextSize="20sp"
                 android:autoSizeStepGranularity="2sp"
                 android:autoSizeTextType="uniform"
+                android:fontFamily="@font/be_vietnam_pro_light"
                 android:freezesText="true"
-                android:gravity="bottom|end"
-                android:padding="12dp"
+                android:gravity="center_vertical|end"
+                android:letterSpacing="-0.03"
+                android:maxLines="1"
+                android:text="0"
                 android:textColor="@color/app_text" />
-        </FrameLayout>
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -89,7 +100,7 @@
         <TableLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_weight="5"
             android:stretchColumns="*">
 
             <TableRow
@@ -142,12 +153,13 @@
                 <Button
                     android:id="@+id/squareRootButton"
                     style="@style/CalcKey.Function"
+                    android:fontFamily="sans-serif"
                     android:onClick="doFunction"
                     android:text="√x" />
 
                 <Button
                     android:id="@+id/divideButton"
-                    style="@style/CalcKey.Operator"
+                    style="@style/CalcKey"
                     android:onClick="inputData"
                     android:text="/" />
             </TableRow>
@@ -177,7 +189,7 @@
 
                 <Button
                     android:id="@+id/multiplyButton"
-                    style="@style/CalcKey.Operator"
+                    style="@style/CalcKey"
                     android:onClick="inputData"
                     android:text="X" />
             </TableRow>
@@ -207,7 +219,7 @@
 
                 <Button
                     android:id="@+id/subtractButton"
-                    style="@style/CalcKey.Operator"
+                    style="@style/CalcKey"
                     android:onClick="inputData"
                     android:text="-" />
             </TableRow>
@@ -237,7 +249,7 @@
 
                 <Button
                     android:id="@+id/addButton"
-                    style="@style/CalcKey.Operator"
+                    style="@style/CalcKey"
                     android:onClick="inputData"
                     android:text="+" />
             </TableRow>
@@ -265,11 +277,16 @@
                     android:onClick="inputData"
                     android:text="." />
 
-                <Button
-                    android:id="@+id/equalsButton"
-                    style="@style/CalcKey.Equal"
-                    android:onClick="doEqual"
-                    android:text="=" />
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/equalsButton"
+                        style="@style/CalcKey.Equal"
+                        android:onClick="doEqual"
+                        android:text="=" />
+                </FrameLayout>
             </TableRow>
         </TableLayout>
     </LinearLayout>

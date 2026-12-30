@@ -7,14 +7,11 @@
     <color name="my_white">#FDFDFD</color>
 
     <!-- Màu dùng chung cho giao diện -->
-    <color name="app_background">#F5F7FC</color>
-    <color name="app_surface">#FFFFFF</color>
-    <color name="app_outline">#C3CADB</color>
-    <color name="app_text">#172033</color>
-    <color name="app_text_muted">#566078</color>
-    <color name="app_accent">#465DDB</color>
+    <color name="app_background">#FFFFFF</color>
+    <color name="app_text">#1A1A1A</color>
+    <color name="app_text_muted">#6B6B6B</color>
+    <color name="app_line">#D6D6D6</color>
+    <color name="app_button">#F2F2F2</color>
+    <color name="app_accent">#1A1A1A</color>
     <color name="app_on_accent">#FFFFFF</color>
-    <color name="key_operator">#DDE3FF</color>
-    <color name="key_operator_text">#3347B8</color>
-    <color name="key_function">#E4E8F2</color>
 </resources>

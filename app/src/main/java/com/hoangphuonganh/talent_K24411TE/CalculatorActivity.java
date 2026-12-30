@@ -22,7 +22,7 @@ import java.util.Locale;
 public class CalculatorActivity extends AppCompatActivity {
 
     private TextView txtFormula;
-    private TextView txtZero;
+    private TextView txtResult;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,11 +40,11 @@ public class CalculatorActivity extends AppCompatActivity {
 
     private void addViews() {
         txtFormula=findViewById(R.id.txtFormula);
-        txtZero=findViewById(R.id.txtZero);
+        txtResult=findViewById(R.id.txtResult);
     }
 
     private void addEvents() {
-        // Mỗi khi phép tính thay đổi: trống thì hiện số 0 mờ, có số thì ẩn đi
+        // Mỗi khi phép tính thay đổi thì cập nhật lại số lớn
         txtFormula.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -56,13 +56,29 @@ public class CalculatorActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) {
-                if(s.length()==0){
-                    txtZero.setVisibility(View.VISIBLE);
-                }else{
-                    txtZero.setVisibility(View.INVISIBLE);
-                }
+                showResult();
             }
         });
+    }
+
+    // Số lớn hiện kết quả sau dấu =, hoặc số đang nhập
+    private void showResult() {
+        StringBuilder builder=getCurrentFormula();
+        // Mới có một số thì chưa cần hiện dòng phép tính nhỏ
+        if(getLastNumberIndex(builder)==0 && !txtFormula.getText().toString().contains("=")){
+            txtFormula.setVisibility(View.INVISIBLE);
+        }else{
+            txtFormula.setVisibility(View.VISIBLE);
+        }
+        // Đang dừng ở phép tính, ví dụ 12+ thì lấy số đứng trước là 12
+        while(builder.length()>0 && getLastNumberIndex(builder)==builder.length()){
+            builder.deleteCharAt(builder.length()-1);
+        }
+        if(builder.length()==0){
+            txtResult.setText("0");
+        }else{
+            txtResult.setText(builder.substring(getLastNumberIndex(builder)));
+        }
     }
 
     public void inputData(View view) {
