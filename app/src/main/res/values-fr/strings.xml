@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="str_calculator_application">une calculatrice scientifique</string>
+    <string name="str_bmi_application">Calculatrice IMC</string>
+    <string name="login_title">Connexion</string>
+    <string name="about_title">À propos</string>
+    <string name="str_nothing_to_delete">Rien à supprimer</string>
+    <string name="str_divide_by_zero">Division par zéro impossible</string>
+    <string name="str_invalid_formula">Formule incorrecte</string>
+    <string name="str_dependents">PERSONNES À CHARGE</string>
+    <string name="str_close">Fermer</string>
+    <string name="str_ask_for_close">Voulez-vous vraiment fermer ?</string>
+    <string name="str_say_yes">OUI</string>
+    <string name="str_say_no">NON</string>
+</resources>

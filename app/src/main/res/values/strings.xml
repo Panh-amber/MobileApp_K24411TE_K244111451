@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name" translatable="false">BMI</string>
+    <string name="str_calculator_application">Calculator Application</string>
+    <string name="str_amount_tax" translatable="false">Amount tax Application</string>
+    <string name="str_salary" translatable="false">SALARY</string>
+    <string name="str_salary_net" translatable="false">NET SALARY</string>
+    <string name="str_tax_simple" translatable="false">Tax Simple</string>
+    <string name="str_tax_full_topping" translatable="false">Tax Full</string>
+    <string name="str_tax_amount" translatable="false">Tax Amount</string>
+    <string name="str_dependents">DEPENDENTS</string>
+    <string name="str_close">Close</string>
+    <string name="str_ask_for_close">Are you sure you want to close</string>
+    <string name="str_say_yes">YES</string>
+    <string name="str_say_no">NO</string>
+    <string name="str_bmi_application">BMI calculator</string>
+    <string name="login_title">Login</string>
+    <string name="about_title">About</string>
+    <string name="student_name" translatable="false">Hoàng Phương Anh</string>
+    <string name="student_id" translatable="false">MSSV: K244111451</string>
+    <string name="str_nothing_to_delete">Nothing to delete</string>
+    <string name="str_divide_by_zero">Cannot divide by zero</string>
+    <string name="str_invalid_formula">Invalid formula</string>
+</resources>

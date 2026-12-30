@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainFunctionActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" >
+
+            <Button
+                android:onClick="openCalculatorApp"
+                android:id="@+id/button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/str_calculator_application" />
+
+            <Button
+                android:onClick="openAmountTax"
+                android:textColor="@color/my_yellow"
+                android:id="@+id/button4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/str_amount_tax" />
+
+            <Button
+                android:onClick="openSimpleMainApplication"
+                android:id="@+id/button2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Simple Main Application" />
+
+            <Button
+                android:onClick="openBmiApp"
+                android:id="@+id/buttonBmi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/str_bmi_application" />
+
+            <Button
+                android:onClick="openLogin"
+                android:id="@+id/buttonLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/login_title" />
+
+            <Button
+                android:onClick="openAbout"
+                android:id="@+id/buttonAbout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/about_title" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

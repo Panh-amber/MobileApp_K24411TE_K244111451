@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="str_calculator_application">Máy tính bỏ túi</string>
+    <string name="str_dependents">NGƯỜI PHỤ THUỘC</string>
+    <string name="str_close">Đóng</string>
+    <string name="str_ask_for_close">Bạn có chắc muốn đóng không?</string>
+    <string name="str_say_yes">Ừ thoát</string>
+    <string name="str_say_no">Không</string>
+    <string name="str_bmi_application">Tính chỉ số BMI</string>
+    <string name="login_title">Đăng nhập</string>
+    <string name="about_title">Giới thiệu</string>
+    <string name="str_nothing_to_delete">Không còn gì để xóa</string>
+    <string name="str_divide_by_zero">Không thể chia cho 0</string>
+    <string name="str_invalid_formula">Phép tính chưa đúng</string>
+</resources>
